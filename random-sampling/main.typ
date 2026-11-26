@@ -468,4 +468,132 @@ $ Z_(i) = n times (||Q B_(N)^(-1)nabla_(theta)cal(l)(hat(theta);U_(i))||)/(sum_(
 
 === 主动学习
 为了解决人工标注成本过高的问题，我们希望筛选出可能含有更大信息的样本进行人工标注。
-考试应该不考
+考试考，但是下课说的，根本没记笔记
+
+= 整群估计和多阶段估计
+
+== 整群估计
+#definition[
+  假设总体由N个初级单元（群）构成，即总体是
+  $ {Y_(1 j),1<=j<=M_(1)},{Y_(2 j),1<=j<=M_(2)},#sym.dots.h,{Y_(N j),1<=j<=M_(N)} $
+  从总体中抽取了n个初级单元，观察其中的所有次级单元，得到的样本为
+  $ {y_(1 j),1<=j<=M_(1)},{y_(2 j),1<=j<=M_(2)},#sym.dots.h,{y_(N j),1<=j<=M_(N)} $ 
+  这样的抽样称为正群抽样。
+]
+
+正群抽样有以下特点：
++ 调查实施便利，节约费用
++ 特别适合某些特定用途：如人口普查后的复查，人口出生率等
++ 与分层抽样相反，群内差异小则整群误差大
++ 样本量事先未知
+
+=== 简单随机抽样的整群估计
+==== 当$M_0$($overline(M)$)未知时
+我们使用估计量$hat(overline(overline(Y)))_(R) = (((N)/n)sum_(i) y_(i))/(((N)/n)sum_(i) m_(i)) = (overline(y))/(overline(m))$来估计$overline(overline(Y)) = (sum_(i) Y_(i))/(sum_(i) M_(i)) = (overline(Y))/(overline(M))$ 
+可以把这个估计看作是比估计，利用简单随机抽样的比估计
+#proposition[
+  + $EE hat(overline(overline(Y)))_(R) approx overline(overline(Y))$ 
+  + $Var(hat(overline(overline(Y)))_(R)) approx (1)/overline(M)^(2) (1-f)/(n) (1)/(N-1) sum_(i=1)^(N) (Y_(i)-M_(i)overline(overline(Y)))^(2)$
+  + $hat(Var)(hat(overline(overline(Y)))_(R)) approx (1)/overline(m)^(2) (1-f)/(n) (1)/(n-1) sum_(i=1)^(n) (y_(i) - m_(i)hat(overline(overline(Y)))_(R))^(2)$
+]
+
+==== 当$overline(M)$ 已知时
+使用估计量$hat(overline(overline(Y))) = (overline(y))/(overline(M))$ 来估计。
+这是简单估计量
+#proposition[
+  + $EE hat(overline(overline(Y))) = (overline(Y))/(overline(M)) = overline(overline(Y))$ 
+  + $Var(hat(overline(overline(Y)))) = (1)/overline(M)^(2) Var(overline(y)) = (1)/overline(M)^(2) (1-f)/(n) (1)/(N-1)sum_(i=1)^(N) (Y_(i) - overline(Y))^(2)$
+  + $hat(Var)(hat(overline(overline(Y)))) = (1-f)/(n overline(m)^(2)) (1)/(n-1)sum_(i=1)^(n) (y_(i) - overline(y))^(2)$
+]
+
+==== 当$M_(i) = M$ 已知时
+此时，辅助信息完全已知，比估计和简单估计相同，使用估计量$hat(overline(overline(Y))) = (overline(y))/(M)$ 
+
+#proposition[
+  + $EE hat(overline(overline(Y))) = (overline(Y))/(M) = overline(overline(Y))$ 
+  + $Var(hat(overline(overline(Y)))) = (1-f)/(n M^(2)) (1)/(N-1) sum_(i=1)^(N) (Y_(i) - overline(Y))^(2) = (1-f)/(n) (1)/(N-1)sum_(i=1)^(N) (overline(Y)_(i) - overline(overline(Y)))^(2)$
+]
+
+=== 分群原则和设计效应
+==== 分群原则
+当群规模相等时，即$M_(i) = M$ 时，总方差可以分解为
+$ S^(2) = (N(M-1)S_(w)^(2) + (N-1)S_(b)^(2))/(N M -1) $ 
+其中，群内方差$ S_(w)^(2) = (1)/(N(M-1))sum_(i=1)^(N) sum_(j=1)^(M) (Y_(i j ) - overline(Y)_(i))^(2) $ 
+群间方差为$ S_(b)^(2) = (1)/(N-1) sum_(i=1)^(N) M(overline(Y)_(i) - overline(overline(Y)))^(2) $ 
+在群规模相同时，简单估计和比估计相同，方差正比与$M S_(b)^(2)$ 。
+
+因此，在总方差恒定的情况下，群内方差越大越好。
+
+==== 设计效应
+按照定义，
+$ "DEFF" = (Var(hat(overline(overline(Y)))))/(Var(hat(overline(overline(Y)))_(s r s)))= (S_(b)^(2))/(S^(2)) $
+通过代数代换，将$S_(b)$ 用$S$ 来表达，我们得到
+$ "DEFF" = (N M - 1)/(M (N-1)) (1 + (M-1)rho) $
+其中$ rho &= EE (X-overline(X)(Y-overline(Y)))/(EE (X-overline(X)^(2))) \ &= ((1)/N sum_(i=1)^(N) (1)/(A_M^(2)) sum_(j!=k) (Y_(i j)-overline(Y)_(i))(Y_(i k)-overline(Y)_(i)))/((1)/(M N)sum_(i,j) (Y_(i j) - overline(overline(Y)))^(2)) \ &= (sum_(i=1)^(N) sum_(j!=k) (Y_(i j) - overline(overline(Y)))(Y_(i k) - overline(overline(Y))))/((M-1)(N M-1)S^(2)) \ $ 
+这个式子是因为抽样调查中随机性来源于抽样而不是样本，因此对于抽样去期望就是对于所有可能值乘以其抽样概率的和。
+
+=== 样本量的确定
+使用方差控制的在之前已经讨论过了。
+
+对于一些比较困难的情况，会使用DEFF来确定，方法如下
+- 按照精度要求，计算简单估计量下的$n_("srs")$ 
+- 则整群抽样的样本量为$n_(c s) = (1+(M-1)rho)n_(s r s)$
+- 所需抽取群的个数为$n = n_(c s)/M$ 
+
+=== 不等概率抽样的整群估计
+考虑PPS 抽样，抽样概率为$Z_(i) = (M_(i))/(M_(0))$ 
+则使用估计量$hat(Y)_(H H) = (1)/n sum_(i=1)^(n) (y_(i))/(z_(i)) = M_(0)overline(overline(y))$ 
+则
+#proposition[
+  + $EE hat(Y)_(H H) = Y$
+  + $Var(hat(Y)_(H H)) = (1)/n sum_(i=1)^(N) Z_(i) ((Y_(i))/(Z_(i)) - Y)^(2) = (M_(0))/(n) sum_(i=1)^(N) M_(i)(overline(Y)_(i) - overline(overline(Y)))^(2)$ 
+  + $hat(Var)(hat(Y)_(H H)) = (M_(0)^(2))/(n(n-1))sum_(i=1)^(n) (overline(y)_(i) - overline(overline(y)))^(2)$
+]
+
+== 多阶段抽样
+=== 一阶段为简单随机抽样的二阶抽样
+使用估计量$ hat(Y) = (N)/(n) sum_(i=1)^(n) hat(Y)_(theta_(i)) $
+估计总体。
+#proposition[
+  + $EE hat(Y) = Y$
+  + $Var(hat(Y)) = (N)/(n)sum_(i=1)^(N) sigma_(i)^(2) + N^(2)(1-f)/(n)(1)/(N-1)sum_(i=1)^(N) (Y_(i) - hat(Y))^(2)$
+  + $hat(Var)(hat(Y)) = (N)/(n) sum_(i=1)^(n) hat(sigma)_(2 i)^(2) + N^(2)(1-f)/(n)(1)/(n-1)sum_(i=1)^(n) (hat(Y)_(theta_(i)) - overline(hat(Y)))^(2)$
+]
+
+#proof[
+  $ EE hat(Y) &= EE_1 EE_2 (hat(Y)) \ &= EE_1 EE_2 ((N)/(n)sum_(i=1)^(n) hat(Y)_(theta_(i))) \ &= EE_1 (N)/(n) sum_(i=1)^(n) Y_(i) \ &= Y \ $
+  $ Var (hat(Y)) &= Var_1 EE_2 hat(Y) + EE_1 Var_2 hat(Y) \ &= Var_1 (N)/(n) sum_(i=1)^(n) Y_(i) + EE_1 (N^(2))/(n^(2)) sum_(i=1)^(n) sigma_(i)^(2) \ &= N^(2) (1-f)/(n) (1)/(N-1) sum_(i=1)^(N) (Y_(i) - overline(Y))^(2) + (N^(2))/(n) (1)/(N)sum_(i=1)^(N) sigma_(i)^(2) \ $ 
+]
+
+=== 一阶段为有放回不等抽样的二阶段抽样
+使用估计量$ hat(Y) = (1)/n sum_(i=1)^(n) hat(Y)_(i)/Z_(i) $ 来估计总体。
+#proposition[
+  + $EE hat(Y) = Y$
+  + $Var(hat(Y)) = (1)/n sum_(i=1)^(N) Z_(i)(Y_(i)/Z_(i) - Y)^(2) + (1)/n sum_(i=1)^(N) sigma_(i)^(2)/Z_(i)$ 
+  + $hat(Var)(hat(Y)) = (1)/(n(n-1))sum_(i=1)^(n) ((hat(Y)_(i))/(Z_(i)) - hat(Y))^(2) + (1)/n sum_(i=1)^(n) hat(sigma)_(i)^(2)/Z_(i)$
+]
+
+#proof[
+  $ EE hat(Y) &= EE_1 EE_2 (1)/n sum_(i=1)^(n) hat(Y)_(i)/Z_(i) \ &= EE_1 (1)/n sum_(i=1)^(n) Y_(i)/Z_(i) \ &= Y \ $ 
+  $ Var hat(Y) &= EE_1 Var_2 hat(Y) + Var_1 EE_2 hat(Y) \ &= EE_1 (1)/n^(2) sum_(i=1)^(n) sigma_(i)^(2)/Z_(i)^(2) + Var_1 ((1)/n sum_(i=1)^(n) Y_(i)/Z_(i)) \ &= (1)/n EE_1((1)/n sum_(i=1)^(n) (sigma_(i)^(2)\/Z_(i))/(Z_(i))) + (1)/n sum_(i=1)^(N) Z_(i)(Y_(i)/Z_(i) - Y)^(2) \ &= (1)/n sum_(i=1)^(N) sigma_(i)^(2)/Z_(i) + (1)/n sum_(i=1)^(N) Z_(i)(Y_(i)/Z_(i) - Y)^(2) \ $ 
+]
+
+=== 一阶段为不放回不等抽样的二阶段抽样
+用估计量$hat(Y) = sum_(i=1)^(n) (hat(Y)_(i))/(pi_(i))$,估计总体。
+#proposition[
+  + $EE hat(Y) = Y$
+  + $Var(hat(Y)) = sum_(i=1)^(N) (1-pi_(i))/(pi_(i))Y_(i)^(2) + sum_(i!=j) (pi_(i j) - pi_(i)pi_(j))/(pi_(i)pi_(j))Y_(i)Y_(j) + sum_(i=1)^(N) (sigma_(i)^(2))/(pi_(i))$
+]
+
+=== 分层抽样和正群抽样可以视作二阶段抽样的特例
+分层抽样在一阶段抽样使用普查失去随机性。
+
+整群抽样在二阶段抽样使用普查失去随机性。
+
+= 系统抽样
+系统抽样指的是将N个单元按一定次序排列，随机抽取一个起始单元，按照某个规则依次选取其他单元。
+== 等距抽样
+等距抽样的步骤为：
+ - 把总体单元按照某种指标进行排序，假设$N = k n$
+ - 从 $1..k$中随机抽取一个单元，之后每隔k个单元入样，则得到容量为n的等距抽样样本。
+
