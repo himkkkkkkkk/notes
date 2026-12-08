@@ -4,6 +4,7 @@
 #let MSE = "MSE"
 #let Var = "Var"
 #let Cov = "Cov"
+#set text(font:"LXGW WenKai")
 
 = 简单随机抽样
 == 定义
@@ -39,12 +40,7 @@
   其中，$f = (n)/N$ 为抽样比，$1-f$ 记作有限总体校正系数，$S$ 为总体标准差。
 ]
 #proof[
-  $ Var(overline(y)) = Var((1)/n sum_(i=1)^(n) Y_(i)) = (1)/n Var(Y_(i)) $ (这一步并不严谨，没有说明独立性)
-  考虑单个样本单元的方差，
-  $ Var(Y_(i)) = EE ((Y_(i)-overline(Y))^(2)) = (1)/N sum_(i=1)^(N) (Y_(i)-overline(Y))^(2) = (N-1)/(N) S^(2) $ 
-]
-#remark[
-  为了严谨的证明，我们采用以下方式。考虑随机变量$a_(i) = cal(1)_(Y_(i) in Omega_(k))$ 代表第$i$ 个样本是否被抽样到。
+  考虑随机变量$a_(i) = cal(1)_(Y_(i) in Omega_(k))$ 代表第$i$ 个样本是否被抽样到。
   $ Var(overline(y)) &= (1)/n^(2) Var(sum_(i=1)^(N) Y_(i)a_(i))\ &= (1)/n^(2) sum_(i,j) Cov(Y_(i)a_(i),Y_(j)a_(j))\ &= (1)/(n^(2)) (sum_(i=1)^(N) Y_(i)^(2)Var(a_(i)) + sum_(i!=j)Y_(i)Y_(j)Cov(a_(i),a_(j))) \ $ 
   简单的组合数学告诉我们，$EE a_(i) = PP a_(i) = (C_(N-1)^(n-1))/(C_(N)^(n)) = (n)/(N)$,$EE a_(i)^(2) = PP a_(i) = (n)/(N)$ 而
   $ EE a_(i)a_(j) = PP a_(i)a_(j) = (C_(N-2)^(n-2))/(C_(N)^(n)) = (n(n-1))/(N(N-1)) $ 
@@ -60,7 +56,7 @@
   不放回的简单随机抽样样本方差是总体方差的无偏估计。
 ]
 #proof[
-  $ EE s^(2) &= EE (1)/(n-1) sum_(i=1)^(n) (y_(i)-overline(y))^(2) \ &= (1)/(n-1) EE sum_(i=1)^(n) (y_(i) - overline(Y) + overline(Y) - overline(y))^(2) \ &= (1)/(n-1) (sum_(i=1)^(n) EE(y_(i)-overline(Y)^(2)) + 2(overline(Y)-overline(y))sum_(i=1)^(n) EE(y_(i)-overline(Y)) + n  (overline(Y)-overline(y))^(2)) \ &= (1)/(n-1) (sum_(i=1)^(n) EE(Y_(i)a_(i)-overline(Y)^(2)) + n Var(overline(y))) \ &= (1)/(n-1) ((n(N-1))/(N)S^(2) - (N-n)/(N)S^(2)) \ &= S^(2) \ $ 
+    $ EE s^(2) &= EE (1)/(n-1) sum_(i=1)^(n) (y_(i)-overline(y))^(2) \ &= (1)/(n-1) EE sum_(i=1)^(n) (y_(i) - overline(Y) + overline(Y) - overline(y))^(2) \ &= (1)/(n-1) (sum_(i=1)^(n) EE(y_(i)-overline(Y))^(2) + 2EE(overline(Y)-overline(y))sum_(i=1)^(n)(y_(i)-overline(Y)) + n EE(overline(Y)-overline(y))^(2)) \ &= (1)/(n-1) (EE sum_(i=1)^(N) (Y _(i) - overline(Y))^(2) a _(i) -2 n EE(overline(Y) - overline(y))^(2) + n EE(overline(Y) - overline(y))^(2)) \ &= (1)/(n-1) (EE sum_(i=1)^(N) (Y_(i)-overline(Y))^(2)a _(i) - n Var(overline(y))) \ &= (1)/(n-1) ((n(N-1))/(N)S^(2) - (N-n)/(N)S^(2)) \ &= S^(2) \ $
 ]
 由于实际中的数据大多为轻尾的，我们可以认为大部分情况下大数定律依然成立。
 考虑方差的估计$hat(Var)(overline(y)) = s^(2)$ ，则我们有区间估计
@@ -101,7 +97,7 @@ $ ((1)/n - (1)/N)S^(2)<=V_(0) <=> n>=(n_(0))/(1+n_(0)/N) $
 其中，$n_(0) = S^(2)/V_(0)$ 
 
 ==== 精度要求2
-$ sqrt(Var(overline(y)))/overline(Y) <=C_(0) <=> Var(overline(y)) <= C_(0)^(2)overline(Y)^(2) $,有次化归为1的情形，故
+$ sqrt(Var(overline(y)))/overline(Y) <=C_(0) <=> Var(overline(y)) <= C_(0)^(2)overline(Y)^(2) $化归为1的情形，故
 $ n>=(n_(0))/(1+(n_(0))/(N)) $ 其中$n_(0) = S^(2)/(C_(0)^(2)overline(Y)^(2))$
 
 ==== 精度要求3
@@ -128,8 +124,8 @@ $ g(overline(bold(z))) ~ g(overline(bold(Z))) + (partial g)/(partial z) |_(z = o
 $ g(overline(bold(z))) ~ N(g(overline(bold(Z))),((partial g)/(partial z) |_(z = overline(bold(Z))))^(tack.b) Var(overline(bold(z)))(partial g)/(partial z) |_(z = overline(bold(Z)))) $ 
 对于二维统计量$bold(Z)=(Y,X)^(tack.b)$,考虑比率统计量$R = overline(Y)/overline(X)$,使用估计量$hat(R) = (overline(y))/(overline(x))$ 
 #theorem[
-  + $EE hat(R) = R$ 
-  + $Var(hat(R)) = (1)/(overline(X)^(2)) (1-f)/(n)(s_(y)^(2)-2R s_(x y)+R^(2)s_(x)^(2))$
+  + $EE hat(R) approx R$ 
+  + $Var(hat(R)) approx (1)/(overline(X)^(2)) (1-f)/(n)(s_(y)^(2)-2R s_(x y)+R^(2)s_(x)^(2))$
 ]
 #proof[
   考虑$f(bold(z)) = (y)/(x)$,则$(partial f) / (partial bold(z)) = ((1)/x , -(y)/(x^(2)))^(tack.b)$
@@ -145,14 +141,14 @@ $ g(overline(bold(z))) ~ N(g(overline(bold(Z))),((partial g)/(partial z) |_(z = 
   方差的渐进无偏估计为$ hat(Var)(hat(R)) = (1)/(overline(X)^(2)) (1-f)/(n) (s_(y y)^(2) -2 hat(R) s_(x y) + hat(R)^(2) s_(x x)^(2)) $ 
 ]
 #proof[
-  先略
+  根据样本方差是总体方差的无偏估计即得
 ]
 
 因此，在已知$overline(X)$ 的信息情况下，我们可以利用比估计来估计$overline(Y)_(R) = hat(R) overline(X)$.
 我们有如下性质
 #proposition[
-  + $EE(hat(overline(Y)_(R))) = overline(Y)$ 
-  + $Var(hat(overline(Y)_(R))) = (1-f)/(n) (S_(y y)^(2) -2 R S_(x y) + R^(2) S_(x x)^(2))$
+  + $EE(hat(overline(Y)_(R))) approx overline(Y)$ 
+  + $Var(hat(overline(Y)_(R))) approx (1-f)/(n) (S_(y y)^(2) -2 R S_(x y) + R^(2) S_(x x)^(2))$
   + $hat(Var)hat(overline(Y)_(R)) = (1-f)/(n) (s_(y y)^(2) -2 hat(R) s_(x y) + hat(R)^(2) s_(x x)^(2))$
 ]
 如何判断与简单估计的更优性？考虑方差的差
@@ -175,7 +171,7 @@ $ hat(overline(Y)_(l r)) = overline(y) + beta(overline(X)-overline(x)) $
 ]
 #proof[
   $ EE(hat(overline(Y)_(l r))) &= EE(overline(y) + beta(overline(X)-overline(x))) \ &= EE(overline(y)) + beta EE(overline(X)-overline(x)) \ &= overline(Y) + beta times 0 \ &= overline(Y) \ $ 
-  $ Var(hat(overline(Y)_(l r))) &= Var(overline(y) + beta(overline(X)-overline(x))) \ &= Var(overline(y) - beta overline(x)) \ &= Var((1)/n sum_(i=1)^(n) (y_(i)-beta x_(i))) \ &= (1-f)/(n) Var(y_(i)-beta x_(i)) \ &= (1-f)/(n) (S_(y y)^(2) -2 beta S_(x y)+beta^(2)S_(x x)^(2)) \ $ 
+    $ Var(hat(overline(Y)_(l r))) &= Var(overline(y) + beta(overline(X)-overline(x))) \ &= Var(overline(y) - beta overline(x)) \ &= Var((1)/n sum_(i=1)^(n) (y_(i)-beta x_(i))) \ &= (1)/(n ^(2)) Var(sum_(i=1)^(N) (Y _(i) - beta X _(i)) a _(i))  \ &= (1-f)/(n) (S_(y y)^(2) -2 beta S_(x y)+beta^(2)S_(x x)^(2)) \ $ 
   在这里我们用到了简单估计的方差公式。
 ]
 
@@ -185,8 +181,12 @@ $ hat(overline(Y)_(l r)) = overline(y) + beta(overline(X)-overline(x)) $
    + $EE(hat(overline(Y)_(l r))) approx overline(Y)$ 
    + $Var(hat(overline(Y)_(l r))) = (1-f)/(n)(S_(y y)^(2) - 2 hat(beta) S_(x y) + hat(beta)^(2)S_(x x)^(2)) = (1-f)/(n) S_(y y)^(2) (1-rho^(2))$
    + $hat(Var)(hat(overline(Y)_(l r))) = (1-f)/(n) (n-1)/(n-2) s_(y y)^(2)(1-hat(rho)^(2))$ 
-   在这里因为残差的期望为0，并且残差与数据独立，因此自由度为$n-2$ 故需要$(1)/(n-2)$ 的修正。
  ]
+#remark[
+    为什么这里的修正是 $n-2$?
+
+    把它看作是线性模型 $y = alpha + x beta + epsilon$,这里的设计矩阵列满秩且为2，因此根据线性模型的结论，方差的无偏估计为 $(1)/(n - "rank"(X)) S ^(2) = (1)/(n-2) S ^(2)$  
+]
 可以看出，回归估计总是比简单估计更优。
 
 同样的，通过做差，也可以得到回归估计比比估计更优。
@@ -195,11 +195,11 @@ $ hat(overline(Y)_(l r)) = overline(y) + beta(overline(X)-overline(x)) $
 #definition[
   总体按照属性进行划分称为子总体。
 ]
-假定总体有$N$ 个单元，指标为$Y_(i)$ 若单元$i in D$则， $X_(i) = 1$，否则为0.
+假定总体有$N$ 个单元，指标为$Y_(i)$ ,若单元$i in D$则， $X_(i) = 1$，否则为0.
 #definition[
-  子总体的规模定义为$N_(D) = sum_(i=1)^(n) X_(i)$ 
+  子总体的规模定义为$N_(D) = sum_(i=1)^(N) X_(i)$ 
 
-  子总体的总和为$Y_(D) = sum_(i=1)^(N) y_(i)X_(i)$
+  子总体的总和为$Y_(D) = sum_(i=1)^(N) Y_(i)X_(i)$
 
   子总体的均值为$overline(Y)_(D) = (Y_(D))/(N_(D))$
 ]
@@ -207,15 +207,15 @@ $ hat(overline(Y)_(l r)) = overline(y) + beta(overline(X)-overline(x)) $
 子总体总和$Y_(D)$的估计
 #theorem[
   定义$Z_(i) = Y_(i)X_(i)$ 则
-  + $hat(Y)_(D) = N overline(z) = (N)/(n) sum_(i=1)^(n) z_(i)$ 
-  + $hat(Var)(hat(Y)_(D)) = N^(2) (1-f)/(n) s_(z)^(2)$
+  + $hat(Y)_(D) = N overline(Z) = (N)/(n) sum_(i=1)^(n) Z_(i)$ 
+  + $hat(Var)(hat(Y)_(D)) = N^(2) (1-f)/(n) s_(Z)^(2)$
 ]
 子总体均值的估计，由于规模通常未知，我们做如下变换
 $hat(overline(Y)_(D)) = (sum_(i=1)^(n) z_(i))/(n_(D)) = (overline(z))/(overline(x))$ 
 因此可以使用比估计的方法去解决。
 
 = 分层抽样
-当总体内部存在明显的分层结构时，简单随机抽样会导致某些子总体代表性不足，影响估计的精度。
+当总体内部存在明显的分层结构时，简单随机抽样会导致某些子总体代表性不足，影响估计的精度。因此我们通过属性对总体进行分层，再对于每一层进行抽样，推断总体的信息。
 == 均值和方差
 总体均值的估计量$overline(Y) = overline(y)_(s t)$ 有这些性质：
 #theorem[
@@ -231,7 +231,7 @@ $ sum_(h=1)^(L) c_(h)n_(h) <= V_(0) $
 $ n_(h) = w_(h)n $
 在分配给定的情况下，只有一个未知量n.
 我们期望估计的方差最小，即
-$ Var(overline(y)_(s t)) = sum_(h=1)^(L) W_(h)^(2) (1-f_(h))/(n_(h)) S_(h)^(2) = sum_(h=1)^(L) W_(h)^(2) (1)/(n w_(h)) S_(h)^(2) - sum_(h=1)^(L) W_(h) (1)/(N_(h)) S_(h)^(2) $ 
+$ Var(overline(y)_(s t)) = sum_(h=1)^(L) W_(h)^(2) (1-f_(h))/(n_(h)) S_(h)^(2) = sum_(h=1)^(L) W_(h)^(2) (1)/(n w_(h)) S_(h)^(2) - sum_(h=1)^(L) W_(h)^(2) (1)/(N_(h)) S_(h)^(2) $ 
 根据权方和不等式，当$w_(h) prop abs(W_(h)S_(h))$ 时最小。因此分配给定了，进而样本量也确定。
 
 === 比例分配
@@ -249,7 +249,7 @@ $ min Var(overline(y)_(s t)) = sum_(h=1)^(L) W_(h)^(2)((1)/n_(h) - (1)/N_(h)) S_
 结合$sum_(h=1)^(L) n_(h) = n$ 即得。
 
 === Nyman 分配
-每层单位成本相同情况下的最优分配称为Nyman分配。
+每层单位成本相同情况下的最优分配,即$w_(h) prop abs(W_(h)S_(h))$，称为Nyman分配。
 
 == 样本量的确定
 === 成本控制
@@ -262,9 +262,9 @@ $ c_0 + n sum_(h=1)^(L) c_(h)w_(h) <= C => n<=(C-c_0)/(sum_(h=1)^(L) c_(h)w_(h))
 === 分层下的比估计 <ass:Rh>
 要估计比率$R = (overline(Y))/(overline(X))$ ，我们使用估计量$hat(R)_(C) = (overline(y)_(s t ))/(overline(x )_(s t))$
 根据 @ass:R 的理论，我们有
-+ $EE hat(R)_(C) = R$
++ $ EE hat(R)_(C) = R $
 + $ Var(hat(R)_(C)) &= (1)/(overline(X)^(2)) Var(overline(y)_(s t) - R overline(x)_(s t)) \ &= (1)/(overline(X)^(2)) sum_(h=1)^(L) W_(h)^(2) (1-f_(h))/(n_(h)) (S_(y h)^(2) - 2 R S_(x h,y h) + R^(2)S_(x h)^(2))  \ $
-+ $ hat(Var)(hat(R)_(C)) = (1)/(overline(x)_(s t)^(2)) sum_(h=1)^(L) W_(h)^(2) (1-f_(h))/(n_(h)) (s_(y h)^(2) - 2 R_(C) s_(x h,y h) + R_(C)^(2)s_(x h)^(2)) $ 
++ $ hat(Var)(hat(R)_(C)) = (1)/(overline(X)^(2)) sum_(h=1)^(L) W_(h)^(2) (1-f_(h))/(n_(h)) (s_(y h)^(2) - 2 R_(C) s_(x h,y h) + R_(C)^(2)s_(x h)^(2)) $ 
 
 === 分別比估计与联合比估计
 考虑对于$R$的估计量，我们可以考虑分层的 $R_(h)$ 进行层权加权，也可以考虑样本总体的估计量。
@@ -331,7 +331,7 @@ $ Var(overline(y)_(s r s)) &= (1-f)/(n) S^(2) \ &= (N-n)/(N n)(1)/(N-1)sum_(h=1)
 $ hat(Var)(overline(y)_(s r s)) = (N-n)/(n(N-1))((1)/N sum_(h=1)^(L) (N_h)/(n_h) sum_(i=1)^(n_h) y_(h i)^(2) - overline(y)_(s t )^(2) + hat(Var)(overline(y)_(s t))) $ 
 
 = 不等概率抽样
-#footnote[每个不等概率抽样的方法都需要知道名字，以及前两个方法应该需要知道原理]
+#footnote[每个不等概率抽样的方法都需要知道名字，以及前两个方法应该需要知道原理,由于时间原因，笔记记不完]
 当总体存在明显异质性时，简单随机抽样会导致估计量方差较大。分层抽样时，分层变量与主要调查变量的相关性较弱，或层内方差较大时，估计量方差仍然较大。
 
 不等概率抽样允许每个单元以不同的概率抽中，其优势在于
@@ -394,6 +394,7 @@ $eta_(i j)$单元i在第j次入样的概率
   + $sum_(j:j!=i) pi_(i j) = (n-1)pi_i$
 ]
 #proof[
+    第一个等式是因为 $n = EE sum_(i=1)^(N) cal(1)_({"i in S"}) = sum_(i=1)^(N) pi _(i)   $  
   $ sum_(j!=i) pi_(i j) = sum_(j!=i) pi_(i) Pr(j in S | i in S) = pi_(i) sum_(j!=i) Pr(j in S | i in S) = (n-1) pi_(i) $ 
 ]
 
@@ -457,7 +458,7 @@ $ Z_(i) = (||B_(N)^(-1)nabla_(theta)cal(l)(hat(theta);U_(i))||)/(sum_(i=1)^(N) |
 由于确定$Z_(i)$ 需要对于$theta$ 有一个估计，因此可以使用EM算法
 === 不放回大数据子抽样
 使用估计量
-$ hat(theta)_("wor") = arg min_(theta) sum_(i=1)^(n) (cal(l)(theta;u_(i)))/(Z_(i)) $
+$ hat(theta)_("wor") = arg min_(theta) sum_(i=1)^(n) (cal(l)(theta;u_(i)))/(pi_(i)) $
 则有渐进性
 $ sqrt(N) (hat(theta)_("wor") - theta) -> N(0,B_(N)^(-1) V_(N 2)B_(N)^(-1)) $
 其中
@@ -470,6 +471,8 @@ $ Z_(i) = n times (||Q B_(N)^(-1)nabla_(theta)cal(l)(hat(theta);U_(i))||)/(sum_(
 为了解决人工标注成本过高的问题，我们希望筛选出可能含有更大信息的样本进行人工标注。
 考试考，但是下课说的，根本没记笔记
 
+ps：感觉最多考核主动学习的框架和选择策略了，以及上面的大数据子抽样不考大题，只需要知道最优准则就可以了。为什么在讲完了才说不考。
+
 = 整群估计和多阶段估计
 
 == 整群估计
@@ -477,7 +480,7 @@ $ Z_(i) = n times (||Q B_(N)^(-1)nabla_(theta)cal(l)(hat(theta);U_(i))||)/(sum_(
   假设总体由N个初级单元（群）构成，即总体是
   $ {Y_(1 j),1<=j<=M_(1)},{Y_(2 j),1<=j<=M_(2)},#sym.dots.h,{Y_(N j),1<=j<=M_(N)} $
   从总体中抽取了n个初级单元，观察其中的所有次级单元，得到的样本为
-  $ {y_(1 j),1<=j<=M_(1)},{y_(2 j),1<=j<=M_(2)},#sym.dots.h,{y_(N j),1<=j<=M_(N)} $ 
+  $ {y_(1 j),1<=j<=M_(1)},{y_(2 j),1<=j<=M_(2)},#sym.dots.h,{y_(n j),1<=j<=M_(n)} $ 
   这样的抽样称为正群抽样。
 ]
 
@@ -503,7 +506,7 @@ $ Z_(i) = n times (||Q B_(N)^(-1)nabla_(theta)cal(l)(hat(theta);U_(i))||)/(sum_(
 #proposition[
   + $EE hat(overline(overline(Y))) = (overline(Y))/(overline(M)) = overline(overline(Y))$ 
   + $Var(hat(overline(overline(Y)))) = (1)/overline(M)^(2) Var(overline(y)) = (1)/overline(M)^(2) (1-f)/(n) (1)/(N-1)sum_(i=1)^(N) (Y_(i) - overline(Y))^(2)$
-  + $hat(Var)(hat(overline(overline(Y)))) = (1-f)/(n overline(m)^(2)) (1)/(n-1)sum_(i=1)^(n) (y_(i) - overline(y))^(2)$
+  + $hat(Var)(hat(overline(overline(Y)))) = (1-f)/(n overline(M)^(2)) (1)/(n-1)sum_(i=1)^(n) (y_(i) - overline(y))^(2)$
 ]
 
 ==== 当$M_(i) = M$ 已知时
@@ -529,8 +532,8 @@ $ S^(2) = (N(M-1)S_(w)^(2) + (N-1)S_(b)^(2))/(N M -1) $
 $ "DEFF" = (Var(hat(overline(overline(Y)))))/(Var(hat(overline(overline(Y)))_(s r s)))= (S_(b)^(2))/(S^(2)) $
 通过代数代换，将$S_(b)$ 用$S$ 来表达，我们得到
 $ "DEFF" = (N M - 1)/(M (N-1)) (1 + (M-1)rho) $
-其中$ rho &= EE (X-overline(X)(Y-overline(Y)))/(EE (X-overline(X)^(2))) \ &= ((1)/N sum_(i=1)^(N) (1)/(A_M^(2)) sum_(j!=k) (Y_(i j)-overline(Y)_(i))(Y_(i k)-overline(Y)_(i)))/((1)/(M N)sum_(i,j) (Y_(i j) - overline(overline(Y)))^(2)) \ &= (sum_(i=1)^(N) sum_(j!=k) (Y_(i j) - overline(overline(Y)))(Y_(i k) - overline(overline(Y))))/((M-1)(N M-1)S^(2)) \ $ 
-这个式子是因为抽样调查中随机性来源于抽样而不是样本，因此对于抽样去期望就是对于所有可能值乘以其抽样概率的和。
+其中$ rho &= (EE(X-overline(overline(X)))(Y-overline(overline(Y))))/(EE (X-overline(overline(X)))^(2)) \ &= ((1)/N sum_(i=1)^(N) (1)/(A_M^(2)) sum_(j!=k) (Y_(i j)-overline(overline(Y)))(Y_(i k)-overline(overline(Y))))/((1)/(M N)sum_(i,j) (Y_(i j) - overline(overline(Y)))^(2)) \ &= (sum_(i=1)^(N) sum_(j!=k) (Y_(i j) - overline(overline(Y)))(Y_(i k) - overline(overline(Y))))/((M-1)(N M-1)S^(2)) \ $ 
+这个式子是因为抽样调查中随机性来源于抽样而不是样本，因此对于抽样取期望就是对于所有可能值乘以其抽样概率的和。
 
 === 样本量的确定
 使用方差控制的在之前已经讨论过了。
@@ -601,7 +604,7 @@ $ "DEFF" = (N M - 1)/(M (N-1)) (1 + (M-1)rho) $
 来估计 $overline(Y)$
 #proposition[
     + $EE hat(overline(Y))_(s y) = overline(Y)$
-    + $Var(hat(overline(Y))_(s y)) = (1)/(n ^(2)) (1-(1)/(k))/(1) (1)/(k-1) sum_(i=1)^(k) (Y _(i) - overline(Y))^(2)$  
+    + $Var(hat(overline(Y))_(s y)) = (1)/(n ^(2)) (1-(1)/(k))/(1) (1)/(k-1) sum_(i=1)^(k) (Y _(i .) - n overline(Y))^(2) = (1)/(k) sum_(i=1)^(k) (overline(Y)_(i) - overline(Y))^(2) $  
 ]
 
 考虑总体方差和群内方差
@@ -614,8 +617,14 @@ $ rho _("swy") = (2)/((n-1)(N-1) S ^(2)) sum_(i=1)^(k) sum_(j<u) (Y _(i j) - ove
 因此
 $ Var(hat(overline(Y))_(s y)) - Var(hat(overline(Y))_(s r s)) = (n-1)/(n)(S _("wsy")^(2) - S ^(2)) $
 
-同样的，等距抽样也可以视作分层抽样
-这些待做
+同样的，等距抽样也可以视作分层抽样,按照除以k的商数来分层。
+
+则定义层内方差
+$ overline(Y)_(. j) = (1)/(k) sum_(i=1)^(k) Y _(i j) , quad S _("wst")^(2) = (1)/(n) sum_(j=1)^(n) sum_(i=1)^(k) (Y _(i j) - overline(Y)_(. j))^(2)    $ 
+以及层内相关系数
+$ rho _("wst") = (2)/((k-1)n(n-1)S _("wst")^(2)) sum_(r=1)^(k) sum_(1<=i<j<=n) (Y _(r i) - overline(Y)_(. r))(Y _(r j) - overline(Y)_(. r)) $
+因此
+$ Var(overline(y)_(s y)) = (1+(n-1)rho _("wst"))S _("wst")^(2) (N-n)/(N n) $ 
 
 === 等距抽样与单元排列的关系
 由于不同排序下总体方差固定，但是群内方差会发生改变。因此不同排序对于方差有较大的影响。
@@ -630,7 +639,7 @@ $ Var(hat(overline(Y))_(s t)) < Var(hat(overline(Y))_(s y)) < Var(hat(overline(Y
 用于改进周期性导致的低精度
 
 === 改进线性排序等距抽样的方法
-
+这一部分需要知道每一个方法的名称以及算法，如中心位置法是如何取样的。
 ==== 中心位置样本法
 可以降低方差，但同时失去了随机性，引入了系统偏差
 
@@ -644,9 +653,13 @@ $ Var(hat(overline(Y))_(s t)) < Var(hat(overline(Y))_(s y)) < Var(hat(overline(Y
 对于首尾的样本赋予不同的抽样权重，降低了对线性趋势总体的估计误差
 
 ==== 分层随机抽样
-把系统看作是每层抽取一个样本的分层抽样,由于每层只有一个样本，无法估计层内方差，因此可以使用两种方法来估计层内方差。
-这个会考但是我有点懒得码了，以后补。
+这个她明确说过会考
 
+把系统看作是每层抽取一个样本的分层抽样,由于每层只有一个样本，无法估计层内方差，因此可以使用两种方法来估计层内方差。
+- 方法一(n需要为偶数)：将相邻的两层合并为一个新层(${1,2},{3,4},dots.h$ ),
+  则 $ hat(Var)(hat(overline(y))_(s y)) = (1-f)/(n) (1)/(n/2) sum_(i=1)^(n/2) (y _(2 i) - y _(2 i - 1))^(2)  $ 
+- 方法二：将相邻的两层视作一个新层(${1,2},{2,3},dots.h$ )，
+  则 $ hat(Var)(hat(overline(y))_(s y)) = (1-f)/(2n (n-1))sum_(i=1)^(n-1) (y _(i+1) - y _(i))^(2)  $ 
 == 估计总体规模的的抽样方法
 在经典的抽样调查中，总体规模都是固定的，随机性只来源于抽样。但有些时候总体规模并不清楚，为了使用抽样调查方法，我们需要估计总体规模的大小。
 
@@ -683,12 +696,13 @@ $ Var(hat(overline(Y))_(s t)) < Var(hat(overline(Y))_(s y)) < Var(hat(overline(Y
 ]
 
 #proof[
-    在这里如果n很大的情况下，$n _(1) ~ "Nb"(r,(n _(1))/(n)))$
+    在这里如果n很大的情况下，$n _(1) ~ "Nb"(r,(n _(1))/(n))$
     带入统计量即得。
 ]
 
 == 敏感性调查
-=== 沃纳随机化回答模型
+=== 属性特征随机化回答
+==== 沃纳随机化回答模型
 设置两个与敏感性问题有关的完全对立的问题，被调查者以 $P$ 的概率回答第一个问题， $1-P$ 的概率回答第二个问题。
 此时回答是的概率为
 $ R = pi _(A)P + (1-pi _(A))(1-P) $
@@ -702,5 +716,122 @@ $ pi _(A) = (R - (1-P))/(2P-1) $
 ]
 
 #proof[
-    我们有选是的人数服从 $m ~ b(n,R)$，则 $EE m = n R$, $Var m = (R(1-R))/(n)$,带入即得。   
+    我们有选是的人数服从 $m ~ b(n,R)$，则 $EE m = n R$, $Var m = n(R(1-R))$,带入即得。   
+]
+==== 西蒙斯随机化回答模型
+将卡片二上的问题设置为与敏感问题无关的非敏感问题，答案也是"是""或否"，且回答的比例已知。
+则回答是的概率为
+$ R = pi _(A)P + pi _(B)(1-P) $
+反解得
+$ tilde(pi)_(A) = 1/P ((m)/(n) - pi _(B)(1-P)) $
+#proposition[
+    + $EE tilde(pi)_(A) = pi _(A)$ 
+    + $Var(tilde(pi)_(A)) = (R(1-R))/(n P ^(2))$ 
+    + $hat(Var)(tilde(pi)_(A)) = (1)/((n-1)P ^(2)) (m)/(n)(1-(m)/(n))$ 
+]
+#proof[
+    由于 $m ~ b(n,R)$ 故
+    $ EE (m)/(n) = R quad Var((m)/(n)) = (R(1-R))/(n) $
+    因此，
+    $ EE tilde(pi)_(A) = (1)/(P)(R - pi _(B)(1-P)) = pi _(A) $
+    $ Var(tilde(pi)_(A)) = (1)/(P ^(2)) Var((m)/(n)) = (1)/(P ^(2))(R(1-R))/(n) $ 
+]
+
+==== 格林伯格双随机化回答模型
+由于上述的模型有 $pi _(B)$ 大部分情况未知的问题出现，为了改善这个方法，我们安排两个西蒙斯随机化问题实验，联立方程组求解，
+方程组为
+$ cases(hat(R)_(1) = P _(1) pi _(A) + (1-P _(1)) pi _(B),hat(R)_(1) = P _(2) pi _(A) + (1-P _(2)) pi _(B)) $
+
+解得
+$ tilde(pi)_(A) = (hat(R)_(1)(1-P _(2)) - hat(R)_(2)(1-P _(1)))/(P _(1) - P _(2)) $
+
+#proposition[
+    + $EE tilde(pi) _(A) = pi _(A)$
+    + $Var(tilde(pi)_(A)) = ((1)/(n _(1))R _(1) (1-R _(1))(1-P _(2))^(2) + (1)/(n _(2))R _(2) (1-R _(2))(1-P _(1))^(2))/((P_1 - P_2)^(2))$      
+]
+
+#proof[
+    证明与西蒙斯证明类似
+]
+
+=== 数量特征随机化回答
+==== 无关问题回答
+以概率 $P$ 回答问题1，以概率 $1-P$ 的概率回答无关问题2，调查结果为Z.
+则 $ EE Z ^(k) = P EE X ^(k) + (1-P) EE Y ^(k) $
+从而 $ mu _(z) = P mu _(x) + (1-P) mu _(y), => mu _(x) = (1)/(P)(mu _(z) - (1-P)mu _(y)) $
+
+因此我们使用估计量 $ hat(mu) _(x) = (1)/(P)(overline(z) - (1-P)mu _(y)) $
+#proposition[
+    + $EE hat(mu)_(x) = mu _(x)$
+    + $Var hat(mu)_(x) = (1)/(P ^(2)) Var(overline(z)) = (1)/(n P ^(2)) sigma _(z)^(2)$ 
+    + $hat(Var) hat(mu)_(x) = (s _(z)^(2))/(n P ^(2))$ 
+]
+
+==== 加法模型
+将与敏感问题无关的回答进行相加并提交最终的结果
+$ Z = X  + Y , quad mu _(z) = mu _(x) + mu _(y) , quad sigma _(z)^(2) = sigma _(x)^(2) + sigma _(y)^(2) $
+反解得
+$ hat(mu)_(x) = overline(z) - mu _(y) $
+#proposition[
+    + $EE hat(mu)_(x) = mu _(x)$ 
+    + $Var hat(mu)_(x) = (Var Z)/(n) = (sigma _(z)^(2))/(n) = (sigma _(x)^(2) + sigma _(y)^(2))/(n)$ 
+    + $hat(Var) hat(mu)_(x) = (s _(z)^(2))/(n)$ 
+]
+
+==== 乘法模型
+将与敏感问题无关的回答进行乘积并提交，其中 $Y$ 通常是在1附近的随机数，记调查结果为 $Z = X Y$ 则
+$ mu _(z) = mu _(x) mu _(y), quad sigma _(z)^(2) = sigma _(x)^(2) mu _(y)^(2) + mu _(x)^(2)sigma _(y)^(2) + sigma _(x)^(2) sigma _(y)^(2) $
+反解得 $mu _(x) = (mu _(z))/(mu _(y))$ 使用估计量 $tilde(mu)_(x) = (overline(z))/(mu _(y))$
+
+#proposition[
+    + $EE tilde(mu)_(x) = mu _(x)$
+    + $Var tilde(mu)_(x) = (Var Z)/(n mu _(y)^(2)) = (sigma _(x)^(2) mu _(y)^(2) + mu _(x)^(2)sigma _(y)^(2) + sigma _(x)^(2) sigma _(y)^(2))/(n mu _(y)^(2))$ 
+    + $hat(Var) tilde(mu)_(x) = (s _(z)^(2))/(n mu _(y)^(2))$ 
+]
+
+#proof[
+    与之前类似
+]
+
+= 互联网数据收集方法
+== 在线抽样
+在线抽样的必要性在于互联网数据的海量性，实时性以及无界性，基于传统静态抽样框的抽样范式无法实施。
+
+=== 蓄水池抽样
+#definition[
+    在对于流式数据进行采样时，通过单次遍历和固定大小的内存，从数据流中公平的抽取n个样本，确保每个元素被选中的概率严格相等。
+]
+
+==== $n=1$ 的蓄水池抽样
+算法：
++ 创建一个大小为1的蓄水池，在时刻1，把 $Y _(1)$ 放入蓄水池
++ 在时刻点 $N = 2 , 3 , dots.h$ 从二项分布 $b(1,1/N)$中生成随机数 $D _(N)$ ，如 $D _(N) = 1$ 则把蓄水池的样本替换为 $Y _(N)$
++ 保留在蓄水池中的样本是最终的入样样本
+
+我们证明这样的抽样是等概率简单随机抽样
+#proof[
+    采用数学归纳法，
+
+    当 $N = 1$ 时，$Y _(1)$ 入样的概率为1，成立
+    假设当 $N=k$ 时都成立，当 $N = k+1$ 时，
+    $ P(Y _(k+1)"入样") = (1)/(k+1) $ ,
+    $ P(Y _(t) "入样") = (k)/(k+1) (1)/(k) = (1)/(k+1) $
+    即证。
+]
+
+==== 一般的蓄水池抽样
+算法：
++ 创建一个大小为n的蓄水池，在时刻1至n，将 $Y _(1) , Y _(2), Y _(3), dots.h , Y _(n)$ 放入蓄水池中，记作 ${y _(1), y _(2), dots.h , y _(n)}$.
++ 在时刻 $N = n+1, dots.h$， 从 ${1,2,3,dots.h,N}$中等概率的抽取一个整数j，若 $j <= n$ ,则用 $Y _(N)$ 替换蓄水池中的 $y _(j)$ 反之不变
++ 保留在蓄水池中的样本就是入样的样本
+
+我们证明这样是等概率简单随机抽样
+#proof[
+    用数学归纳法,
+
+    当 $N <= n$ 时，显然成立，
+    假设当 $N = k > n$时也成立，则当 $N = k+1$ 时
+    $ P(Y _(k+1)"入样") = (n)/(k+1) = (n)/(N) $
+    $ P(Y _(t)"入样") &= P(Y _(t)"在k时刻入样")P(Y _(k+1)"不入样") + P(Y _(t)"在k时刻入样")P(Y _(k+1)"入样但不是替换t") \ &= (n)/(k) (k+1-n)/(k+1) + (n)/(k) (n-1)/(k+1) = (n)/(k+1) = (n)/(N) $
+    即证
 ]

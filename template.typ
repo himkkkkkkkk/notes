@@ -9,6 +9,7 @@
 
 #import "@preview/ilm:0.1.2": ilm
 #import "@preview/fletcher:0.5.8": diagram, node, edge
+#set text(font:"LXGW WenKai")
 
 #let tensor = $times.o$
 
